@@ -1,0 +1,239 @@
+.navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  backdrop-filter: blur(12px);
+  background: rgba(20, 10, 35, 0.55);
+  border: 1px solid rgba(140, 90, 220, 0.25);
+  border-radius: 30px;
+  padding: 8px 20px;
+  z-index: 1000;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logoWrap {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  opacity: 0.85;
+  transition: 0.25s ease;
+}
+
+.logo:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.linkWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  position: relative;
+  font-size: 0.95rem;
+  color: #dcd5ff;
+  padding-bottom: 3px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: #caa2ff;
+  box-shadow: 0 0 6px #caa2ff;
+  transition: width 0.25s ease;
+}
+
+.link:hover {
+  color: #fff;
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.active {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.active::after {
+  width: 100%;
+  background: #d4b7ff;
+  box-shadow: 0 0 8px #d4b7ff, 0 0 14px #caa2ff;
+}
+
+.connector {
+  width: 36px;
+  height: 2px;
+  margin-left: 20px;
+  margin-right: 6px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(180, 140, 255, 0.35),
+    rgba(230, 190, 255, 1),
+    rgba(180, 140, 255, 0.35)
+  );
+
+  background-size: 200% 100%;
+  border-radius: 4px;
+  opacity: 0.85;
+  animation: neuralFlow 3.2s ease-in-out infinite;
+}
+
+@keyframes neuralFlow {
+  0% {
+    background-position: 0% 50%;
+    filter: blur(2px) brightness(1);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: blur(3px) brightness(1.9);
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: blur(2px) brightness(1.1);
+  }
+}
+
+.linkWrap:hover .connector {
+  opacity: 1;
+  filter: brightness(2.4);
+}
+
+.active + .connector {
+  opacity: 1;
+  filter: brightness(2.8);
+}
+
+.writeWrap {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 150px;
+}
+
+.writeForUs {
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  backdrop-filter: blur(6px);
+  color: #e6ddff;
+  font-size: 0.9rem;
+  transition: 0.25s ease;
+  text-decoration: none;
+}
+
+.writeForUs:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .navbar {
+    width: 94%;
+    padding: 10px 16px;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    width: 26px;
+    height: 20px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .hamburger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #e5d8ff;
+    border-radius: 6px;
+    transition: 0.3s ease;
+  }
+
+  .hamburger span:nth-child(1) {
+    top: 0;
+  }
+  .hamburger span:nth-child(2) {
+    top: 8px;
+  }
+  .hamburger span:nth-child(3) {
+    top: 16px;
+  }
+
+  .hamburgerActive span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburgerActive span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburgerActive span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .mobileMenu {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    background: rgba(20, 10, 35, 0.75);
+    border: 1px solid rgba(140, 90, 220, 0.45);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    z-index: 999;
+  }
+
+  .mobileLink {
+    font-size: 1.1rem;
+    color: #efe9ff;
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .mobileLink:last-child {
+    border-bottom: none;
+  }
+
+  .writeWrap {
+    min-width: unset;
+  }
+}

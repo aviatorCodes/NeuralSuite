@@ -1,0 +1,89 @@
+.aboutContainer {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* SNAP SCROLL CONTAINER */
+.scrollWrapper {
+  height: 100vh;
+  overflow-y: scroll;
+
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* SNAP SECTIONS */
+.scrollSection {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 0 clamp(16px, 5vw, 32px);
+  box-sizing: border-box;
+}
+
+/* LAST SECTION FIX */
+.lastSection {
+  justify-content: space-between;
+  padding-top: clamp(80px, 12vh, 120px);
+  padding-bottom: clamp(24px, 6vh, 40px);
+}
+
+/* FOOTER */
+.footerWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* TITLE */
+.sectionTitle {
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  margin-bottom: 20px;
+  color: #ffffff;
+
+  text-shadow:
+    0 0 8px rgba(107, 75, 255, 0.5),
+    0 0 14px rgba(107, 75, 255, 0.25);
+
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+/* TEXT */
+.sectionText {
+  max-width: 700px;
+  line-height: 1.7;
+  color: #d9d9f3;
+  font-size: clamp(1rem, 4vw, 1.2rem);
+}
+
+/* Subtle breathing animation */
+@keyframes softPulse {
+  0% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.85;
+  }
+}
